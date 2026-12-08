@@ -44,8 +44,8 @@ func _init() -> void:
 			print("[test] t=%.0f money=%d combo=x%d hearts=%d speed=%.2f unlocked=%d" % [t, game.money, game.combo_multiplier(), game.hearts, game.belt_speed, game.desk.unlocked])
 		frames += 1
 	print("[test] after perfect play: money=%d hearts=%d unlocked=%d speed=%.2f" % [game.money, game.hearts, game.desk.unlocked, game.belt_speed])
-	if game.hearts != 3 or game.desk.unlocked != 4:
-		push_error("[test] FAILED: expected 3 hearts and 4 routes")
+	if game.hearts != game.MAX_HEARTS or game.desk.unlocked != 4:
+		push_error("[test] FAILED: expected full hearts and 4 routes")
 
 	while game.state == game.State.PLAYING:
 		await process_frame

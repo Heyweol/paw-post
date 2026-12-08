@@ -9,6 +9,7 @@ const BASE_REWARD := 10
 const PENALTY := 15
 ## Money needed to open the rabbit and bird routes.
 const UNLOCK_AT := {2: 80, 3: 220}
+const MAX_HEARTS := 5
 const START_SPEED := 1.4
 const MAX_SPEED := 3.6
 const START_SPACING := 2.7
@@ -28,7 +29,7 @@ enum State { TITLE, PLAYING, OVER }
 var state := State.TITLE
 var money := 0
 var streak := 0
-var hearts := 3
+var hearts := MAX_HEARTS
 var belt_speed := START_SPEED
 var spacing := START_SPACING
 var correct_count := 0
@@ -105,7 +106,7 @@ func _start() -> void:
 		p.queue_free()
 	money = 0
 	streak = 0
-	hearts = 3
+	hearts = MAX_HEARTS
 	belt_speed = START_SPEED
 	spacing = START_SPACING
 	correct_count = 0

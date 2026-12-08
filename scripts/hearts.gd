@@ -1,11 +1,11 @@
 class_name HeartBar
 extends Control
 
-@export var max_hearts := 3
+@export var max_hearts := 5
 @export var heart_size := 38.0
 @export var gap := 10.0
 
-var hearts := 3:
+var hearts := 5:
 	set(v):
 		hearts = v
 		queue_redraw()
