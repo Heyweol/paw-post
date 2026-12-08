@@ -12,7 +12,7 @@ var _icons: Array[Sprite3D] = []
 
 func _ready() -> void:
 	var title := Label3D.new()
-	title.text = "TODAY'S ROUTES"
+	title.text = "ROUTES"
 	title.font_size = 48
 	title.outline_size = 0
 	title.pixel_size = 0.0022

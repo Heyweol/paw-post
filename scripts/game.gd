@@ -1,7 +1,7 @@
 extends Node3D
 
 const SAVE_PATH := "user://paw_post.cfg"
-const BELT_START := -7.7
+const BELT_START := -5.3
 const BELT_END := 6.3
 const ZONE_HALF := 0.55
 const PARCEL_Y := 0.56

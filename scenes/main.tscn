@@ -39,7 +39,7 @@ render_priority = 0
 shader = ExtResource("sh_belt")
 
 [sub_resource type="PlaneMesh" id="belt_left_mesh"]
-size = Vector2(7, 1.1)
+size = Vector2(4.2, 1.1)
 
 [sub_resource type="PlaneMesh" id="belt_right_mesh"]
 size = Vector2(5.6, 1.1)
@@ -94,7 +94,7 @@ light_energy = 1.4
 omni_range = 6.0
 
 [node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(-3.9, 5.2, 7.4)
+position = Vector3(-4.3, 5.2, 7.4)
 rotation_degrees = Vector3(-30.0, -29.0, 0)
 fov = 42.0
 current = true
@@ -128,15 +128,15 @@ mesh = SubResource("trim_mesh")
 surface_material_override/0 = SubResource("trim_mat")
 
 [node name="ShelfLeft" parent="Room" instance=ExtResource("m_shelf")]
-position = Vector3(-6.6, 0, -2.2)
+position = Vector3(-6.2, 0, -2.2)
 scale = Vector3(2.2, 2.2, 2.2)
 
 [node name="ShelfLeftBox1" parent="Room" instance=ExtResource("m_cbox")]
-position = Vector3(-6.2, 1.25, -2.15)
+position = Vector3(-5.9, 1.0, -2.3)
 scale = Vector3(2.4, 2.4, 2.4)
 
 [node name="ShelfLeftBox2" parent="Room" instance=ExtResource("m_cbox_open")]
-position = Vector3(-5.8, 0.15, -2.15)
+position = Vector3(-5.6, 0.12, -2.3)
 scale = Vector3(2.4, 2.4, 2.4)
 
 [node name="ShelfRight" parent="Room" instance=ExtResource("m_shelf")]
@@ -144,11 +144,11 @@ position = Vector3(5.0, 0, -2.2)
 scale = Vector3(2.2, 2.2, 2.2)
 
 [node name="ShelfRightBox1" parent="Room" instance=ExtResource("m_cbox")]
-position = Vector3(5.4, 0.15, -2.15)
+position = Vector3(5.2, 0.12, -2.3)
 scale = Vector3(2.4, 2.4, 2.4)
 
 [node name="ShelfRightBox2" parent="Room" instance=ExtResource("m_cbox")]
-position = Vector3(5.6, 1.25, -2.15)
+position = Vector3(5.3, 1.0, -2.3)
 scale = Vector3(2.4, 2.4, 2.4)
 
 [node name="Plant" parent="Room" instance=ExtResource("m_plant")]
@@ -175,12 +175,8 @@ scale = Vector3(1.5, 1.5, 1.5)
 [node name="Belt" type="Node3D" parent="."]
 
 [node name="Entry" parent="Belt" instance=ExtResource("m_scanner_low")]
-position = Vector3(-7.3, 0, 0)
+position = Vector3(-5.2, 0, 0)
 scale = Vector3(1.6, 1.6, 1.6)
-
-[node name="ConvA" parent="Belt" instance=ExtResource("m_conv_long")]
-position = Vector3(-6.3, 0, 0)
-scale = Vector3(1.4, 1.4, 1.4)
 
 [node name="ConvB" parent="Belt" instance=ExtResource("m_conv_long")]
 position = Vector3(-3.5, 0, 0)
@@ -199,7 +195,7 @@ position = Vector3(4.9, 0, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 
 [node name="SurfaceLeft" type="MeshInstance3D" parent="Belt"]
-position = Vector3(-4.2, 0.565, 0)
+position = Vector3(-2.8, 0.565, 0)
 mesh = SubResource("belt_left_mesh")
 material_override = SubResource("belt_mat")
 
