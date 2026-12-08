@@ -1,0 +1,14 @@
+# Godot
+.godot/
+.import/
+export_presets.cfg.bak
+*.translation
+
+# Builds
+build/
+
+# Local files
+.env
+.DS_Store
+*.pdf
+unnamed.png
