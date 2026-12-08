@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/hud.gd" id="s_hud"]
 [ext_resource type="Shader" path="res://shaders/belt.gdshader" id="sh_belt"]
 [ext_resource type="AudioStream" path="res://assets/audio/banana_track.ogg" id="a_music"]
+[ext_resource type="Texture2D" path="res://assets/ui/paw_post_logo.png" id="t_logo"]
 [ext_resource type="PackedScene" path="res://assets/models/cat/paw_cat.glb" id="m_cat"]
 [ext_resource type="PackedScene" path="res://assets/models/kenney/factory/conveyor-long.glb" id="m_conv_long"]
 [ext_resource type="PackedScene" path="res://assets/models/kenney/factory/conveyor.glb" id="m_conv"]
@@ -156,6 +157,12 @@ scale = Vector3(2.4, 2.4, 2.4)
 [node name="Plant" parent="Room" instance=ExtResource("m_plant")]
 position = Vector3(5.4, 1.94, -2.35)
 scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="WallLogo" type="Sprite3D" parent="Room"]
+position = Vector3(-3.3, 2.15, -2.76)
+pixel_size = 0.0014
+modulate = Color(0.92, 0.9, 0.88, 1)
+texture = ExtResource("t_logo")
 
 [node name="Lamp" parent="Room" instance=ExtResource("m_lamp")]
 position = Vector3(-1.6, 2.9, -2.8)

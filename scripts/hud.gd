@@ -1,6 +1,8 @@
 class_name Hud
 extends CanvasLayer
 
+const LOGO := preload("res://assets/ui/paw_post_logo.png")
+
 var _hearts: HeartBar
 var _money: Label
 var _combo: Label
@@ -117,8 +119,14 @@ func hide_overlays() -> void:
 func _build_title() -> void:
 	_title = _overlay()
 	var vb := _overlay_box(_title)
-	vb.add_child(_label("Paw Post", 84, Color(1, 0.9, 0.7)))
-	vb.add_child(_label("Stamp every parcel with the right animal postmark", 26, Color.WHITE))
+	var logo := TextureRect.new()
+	logo.texture = LOGO
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo.custom_minimum_size = Vector2(460, 215)
+	vb.add_child(logo)
+	vb.add_child(_label("Jose's first shift at Paw Post", 34, Color(1, 0.9, 0.7)))
+	vb.add_child(_label("Stamp every parcel with the right animal postmark", 24, Color.WHITE))
 	vb.add_child(_spacer(12))
 	for line in [
 		"A / D  choose a stamp        Space  press the stamping machine",
