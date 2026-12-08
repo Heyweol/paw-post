@@ -1,25 +1,276 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=40 format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/cat/paw_cat.glb" id="1_cat"]
+[ext_resource type="Script" path="res://scripts/game.gd" id="s_game"]
+[ext_resource type="Script" path="res://scripts/stamp_machine.gd" id="s_machine"]
+[ext_resource type="Script" path="res://scripts/stamp_desk.gd" id="s_desk"]
+[ext_resource type="Script" path="res://scripts/cat.gd" id="s_cat"]
+[ext_resource type="Script" path="res://scripts/order_board.gd" id="s_board"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="s_hud"]
+[ext_resource type="Shader" path="res://shaders/belt.gdshader" id="sh_belt"]
+[ext_resource type="PackedScene" path="res://assets/models/cat/paw_cat.glb" id="m_cat"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/factory/conveyor-long.glb" id="m_conv_long"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/factory/conveyor.glb" id="m_conv"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/factory/scanner-high.glb" id="m_scanner"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/factory/scanner-low.glb" id="m_scanner_low"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/factory/piston-round.glb" id="m_piston"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/factory/hopper-square.glb" id="m_hopper"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/factory/screen-wide.glb" id="m_screen"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/factory/box-large.glb" id="m_box_large"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/factory/box-small.glb" id="m_box_small"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/factory/cone.glb" id="m_cone"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/furniture/table.glb" id="m_table"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/furniture/bookcaseOpen.glb" id="m_shelf"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/furniture/cardboardBoxClosed.glb" id="m_cbox"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/furniture/cardboardBoxOpen.glb" id="m_cbox_open"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/furniture/pottedPlant.glb" id="m_plant"]
+[ext_resource type="PackedScene" path="res://assets/models/kenney/furniture/lampWall.glb" id="m_lamp"]
 
-[sub_resource type="Environment" id="Env_1"]
+[sub_resource type="Environment" id="env"]
 background_mode = 1
 background_color = Color(0.93, 0.88, 0.8, 1)
 ambient_light_source = 2
-ambient_light_color = Color(1, 0.96, 0.9, 1)
-ambient_light_energy = 0.6
+ambient_light_color = Color(1, 0.95, 0.88, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
+tonemap_white = 1.4
+
+[sub_resource type="ShaderMaterial" id="belt_mat"]
+render_priority = 0
+shader = ExtResource("sh_belt")
+
+[sub_resource type="PlaneMesh" id="belt_left_mesh"]
+size = Vector2(7, 1.1)
+
+[sub_resource type="PlaneMesh" id="belt_right_mesh"]
+size = Vector2(5.6, 1.1)
+
+[sub_resource type="PlaneMesh" id="floor_mesh"]
+size = Vector2(40, 40)
+
+[sub_resource type="StandardMaterial3D" id="floor_mat"]
+albedo_color = Color(0.5, 0.49, 0.48, 1)
+roughness = 0.95
+
+[sub_resource type="PlaneMesh" id="wall_mesh"]
+size = Vector2(30, 5)
+orientation = 2
+
+[sub_resource type="StandardMaterial3D" id="wall_mat"]
+albedo_color = Color(0.86, 0.78, 0.66, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="trim_mesh"]
+size = Vector3(30, 0.9, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="trim_mat"]
+albedo_color = Color(0.78, 0.66, 0.54, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="flap_mesh"]
+size = Vector3(1.3, 0.05, 0.62)
+
+[sub_resource type="StandardMaterial3D" id="flap_mat"]
+albedo_color = Color(0.45, 0.44, 0.43, 1)
+metallic = 0.4
+roughness = 0.5
 
 [node name="Main" type="Node3D"]
+script = ExtResource("s_game")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Env_1")
+environment = SubResource("env")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 4, 0)
+rotation_degrees = Vector3(-55, -30, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 0.75
 shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="LampLight" type="OmniLight3D" parent="."]
+position = Vector3(-1.6, 2.7, -2.0)
+light_color = Color(1, 0.85, 0.6, 1)
+light_energy = 1.4
+omni_range = 6.0
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0, 1.6, 3.5)
-fov = 50.0
+position = Vector3(-3.9, 5.2, 7.4)
+rotation_degrees = Vector3(-30.0, -29.0, 0)
+fov = 42.0
+current = true
 
-[node name="Cat" parent="." instance=ExtResource("1_cat")]
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Room"]
+mesh = SubResource("floor_mesh")
+surface_material_override/0 = SubResource("floor_mat")
+
+[node name="BackWall" type="MeshInstance3D" parent="Room"]
+position = Vector3(0, 2.5, -2.8)
+mesh = SubResource("wall_mesh")
+surface_material_override/0 = SubResource("wall_mat")
+
+[node name="BackTrim" type="MeshInstance3D" parent="Room"]
+position = Vector3(0, 0.45, -2.75)
+mesh = SubResource("trim_mesh")
+surface_material_override/0 = SubResource("trim_mat")
+
+[node name="LeftWall" type="MeshInstance3D" parent="Room"]
+position = Vector3(-8.6, 2.5, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("wall_mesh")
+surface_material_override/0 = SubResource("wall_mat")
+
+[node name="LeftTrim" type="MeshInstance3D" parent="Room"]
+position = Vector3(-8.55, 0.45, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("trim_mesh")
+surface_material_override/0 = SubResource("trim_mat")
+
+[node name="ShelfLeft" parent="Room" instance=ExtResource("m_shelf")]
+position = Vector3(-6.6, 0, -2.2)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="ShelfLeftBox1" parent="Room" instance=ExtResource("m_cbox")]
+position = Vector3(-6.2, 1.25, -2.15)
+scale = Vector3(2.4, 2.4, 2.4)
+
+[node name="ShelfLeftBox2" parent="Room" instance=ExtResource("m_cbox_open")]
+position = Vector3(-5.8, 0.15, -2.15)
+scale = Vector3(2.4, 2.4, 2.4)
+
+[node name="ShelfRight" parent="Room" instance=ExtResource("m_shelf")]
+position = Vector3(5.0, 0, -2.2)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="ShelfRightBox1" parent="Room" instance=ExtResource("m_cbox")]
+position = Vector3(5.4, 0.15, -2.15)
+scale = Vector3(2.4, 2.4, 2.4)
+
+[node name="ShelfRightBox2" parent="Room" instance=ExtResource("m_cbox")]
+position = Vector3(5.6, 1.25, -2.15)
+scale = Vector3(2.4, 2.4, 2.4)
+
+[node name="Plant" parent="Room" instance=ExtResource("m_plant")]
+position = Vector3(5.4, 1.94, -2.35)
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="Lamp" parent="Room" instance=ExtResource("m_lamp")]
+position = Vector3(-1.6, 2.9, -2.8)
+scale = Vector3(3, 3, 3)
+
+[node name="PalletBoxes" parent="Room" instance=ExtResource("m_box_large")]
+position = Vector3(-4.6, 0, -1.8)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="PalletBoxes2" parent="Room" instance=ExtResource("m_box_small")]
+position = Vector3(-4.5, 0.72, -1.8)
+rotation_degrees = Vector3(0, 20, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="Cone" parent="Room" instance=ExtResource("m_cone")]
+position = Vector3(2.4, 0, 1.8)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="Belt" type="Node3D" parent="."]
+
+[node name="Entry" parent="Belt" instance=ExtResource("m_scanner_low")]
+position = Vector3(-7.3, 0, 0)
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="ConvA" parent="Belt" instance=ExtResource("m_conv_long")]
+position = Vector3(-6.3, 0, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="ConvB" parent="Belt" instance=ExtResource("m_conv_long")]
+position = Vector3(-3.5, 0, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="ConvC" parent="Belt" instance=ExtResource("m_conv")]
+position = Vector3(-1.4, 0, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="ConvD" parent="Belt" instance=ExtResource("m_conv_long")]
+position = Vector3(2.1, 0, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="ConvE" parent="Belt" instance=ExtResource("m_conv_long")]
+position = Vector3(4.9, 0, 0)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="SurfaceLeft" type="MeshInstance3D" parent="Belt"]
+position = Vector3(-4.2, 0.565, 0)
+mesh = SubResource("belt_left_mesh")
+material_override = SubResource("belt_mat")
+
+[node name="SurfaceRight" type="MeshInstance3D" parent="Belt"]
+position = Vector3(3.5, 0.565, 0)
+mesh = SubResource("belt_right_mesh")
+material_override = SubResource("belt_mat")
+
+[node name="StampMachine" type="Node3D" parent="."]
+script = ExtResource("s_machine")
+
+[node name="Frame" parent="StampMachine" instance=ExtResource("m_scanner")]
+scale = Vector3(1.8, 2.2, 1.8)
+
+[node name="Piston" parent="StampMachine" instance=ExtResource("m_piston")]
+position = Vector3(0, 2.4, 0)
+rotation_degrees = Vector3(180, 0, 0)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Zone" type="Node3D" parent="StampMachine"]
+position = Vector3(0, 0.6, 0)
+
+[node name="Hopper" parent="StampMachine" instance=ExtResource("m_hopper")]
+scale = Vector3(1.25, 0.5, 1.25)
+
+[node name="Trapdoor" type="Node3D" parent="StampMachine"]
+position = Vector3(0, 0.54, 0)
+
+[node name="FlapLeft" type="Node3D" parent="StampMachine/Trapdoor"]
+position = Vector3(0, 0, -0.64)
+
+[node name="Mesh" type="MeshInstance3D" parent="StampMachine/Trapdoor/FlapLeft"]
+position = Vector3(0, 0, 0.32)
+mesh = SubResource("flap_mesh")
+surface_material_override/0 = SubResource("flap_mat")
+
+[node name="FlapRight" type="Node3D" parent="StampMachine/Trapdoor"]
+position = Vector3(0, 0, 0.64)
+
+[node name="Mesh" type="MeshInstance3D" parent="StampMachine/Trapdoor/FlapRight"]
+position = Vector3(0, 0, -0.32)
+mesh = SubResource("flap_mesh")
+surface_material_override/0 = SubResource("flap_mat")
+
+[node name="Parcels" type="Node3D" parent="."]
+
+[node name="Desk" type="Node3D" parent="."]
+position = Vector3(-0.95, 0, 3.35)
+rotation_degrees = Vector3(0, 20, 0)
+script = ExtResource("s_desk")
+button_spacing = 0.36
+button_scale = 0.6
+top_height = 0.79
+
+[node name="Table" parent="Desk" instance=ExtResource("m_table")]
+position = Vector3(-1.008, 0, 0.54)
+scale = Vector3(2.4, 2.4, 2.4)
+
+[node name="Cat" parent="." instance=ExtResource("m_cat")]
+position = Vector3(-1.27, 0, 2.5)
+rotation_degrees = Vector3(0, 20, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+script = ExtResource("s_cat")
+
+[node name="OrderBoard" type="Node3D" parent="."]
+position = Vector3(3.9, 0, -1.7)
+rotation_degrees = Vector3(0, -18, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+script = ExtResource("s_board")
+
+[node name="Screen" parent="OrderBoard" instance=ExtResource("m_screen")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("s_hud")
