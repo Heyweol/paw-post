@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/order_board.gd" id="s_board"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="s_hud"]
 [ext_resource type="Shader" path="res://shaders/belt.gdshader" id="sh_belt"]
+[ext_resource type="AudioStream" path="res://assets/audio/banana_track.ogg" id="a_music"]
 [ext_resource type="PackedScene" path="res://assets/models/cat/paw_cat.glb" id="m_cat"]
 [ext_resource type="PackedScene" path="res://assets/models/kenney/factory/conveyor-long.glb" id="m_conv_long"]
 [ext_resource type="PackedScene" path="res://assets/models/kenney/factory/conveyor.glb" id="m_conv"]
@@ -267,6 +268,11 @@ scale = Vector3(1.7, 1.7, 1.7)
 script = ExtResource("s_board")
 
 [node name="Screen" parent="OrderBoard" instance=ExtResource("m_screen")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("a_music")
+volume_db = -9.0
+autoplay = true
 
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("s_hud")

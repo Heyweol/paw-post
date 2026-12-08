@@ -136,7 +136,7 @@ func _build_title() -> void:
 	_title_best = _label("Best: $0", 24, Color.WHITE)
 	vb.add_child(_title_best)
 	vb.add_child(_spacer(12))
-	vb.add_child(_label("Cat model: Meshy  |  Factory & furniture models: Kenney (CC0)", 16, Color(1, 1, 1, 0.6)))
+	vb.add_child(_label("Cat model: Meshy  |  Factory & furniture models: Kenney (CC0)  |  Music: \"Banana Track\" by skrjablin (CC0)", 16, Color(1, 1, 1, 0.6)))
 
 
 func _build_over() -> void:
